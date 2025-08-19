@@ -1,11 +1,7 @@
 {
     "recommendations": [
-        "njpwerner.autodocstring",
-        "donjayamanne.python-environment-manager",
-        "ms-python.flake8",
-        "ms-python.vscode-pylance",
-        "ms-python.pylint",
-        "ms-python.python",
-        "charliermarsh.ruff"
+        "myml.vscode-markdown-plantuml-preview",
+        "esbenp.prettier-vscode",
+        "jebbs.plantuml"
     ]
 }
