@@ -1,7 +1,7 @@
 from fastapi import APIRouter
 
 from app.core.tags import RouteTags
-from app.sample_module.routes.base import router as base_router
+from app.sample_module.mongodb_routes import router as base_router
 
 # Globals
 router = APIRouter()

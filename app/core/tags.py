@@ -10,6 +10,8 @@ class RouteTags(BaseModel):
 
     # Module Tags
     SAMPLE: str = "Sample APIs"
+    USERS: str = "Users"
+    EVENTS: str = "Events"
 
 
 @lru_cache

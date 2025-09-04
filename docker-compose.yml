@@ -3,7 +3,7 @@ version: '3.8'
 services:
   behemoth_fastapi:
     build: .
-    command: bash -c 'while !</dev/tcp/behemoth_db/5432; do sleep 1; done; alembic upgrade head; uvicorn app.main:app --host 0.0.0.0 --port 8000'
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
     volumes:
       - .:/app
     ports:
@@ -11,28 +11,41 @@ services:
     environment:
       - DEBUG=true
       - LOGFIRE_TOKEN=supersecret
-      - POSTGRES_DATABASE_URL=postgresql+asyncpg://behemoth:backend@behemoth_db:5432/behemoth_db
+      - MONGODB_URL=mongodb://behemoth_db:27017
+      - MONGODB_DATABASE=behemoth_fastapi
+      - JWT_SECRET_KEY=your-secret-key-here
+      - JWT_EXPIRE_MINUTES=60
+      - JWT_ALGORITHM=HS256
+      # Optional Redis for rate limiting
+      # - REDIS_BROKER_URL=redis://redis:6379
     depends_on:
       - behemoth_db
+      # - redis  # Uncomment if using Redis
     networks:
       - behemoth_network
 
   behemoth_db:
-    image: postgres:15-alpine
+    image: mongo:7.0
     volumes:
-      - behemoth_volume:/var/lib/postgresql/data
-    expose:
-      - 5432
+      - mongodb_data:/data/db
+    ports:
+      - "27017:27017"
     environment:
-      - POSTGRES_USER=behemoth
-      - POSTGRES_PASSWORD=backend
-      - POSTGRES_DB=behemoth_db
+      - MONGO_INITDB_ROOT_USERNAME=admin
+      - MONGO_INITDB_ROOT_PASSWORD=password
     networks:
       - behemoth_network
 
-volumes:
-  behemoth_volume:
+  # Optional Redis service for rate limiting
+  # redis:
+  #   image: redis:7-alpine
+  #   ports:
+  #     - "6379:6379"
+  #   networks:
+  #     - behemoth_network
 
+volumes:
+  mongodb_data:
 
 networks:
   behemoth_network:

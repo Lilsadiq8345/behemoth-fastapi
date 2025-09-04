@@ -1,4 +1,4 @@
-from fastapi import Request, status
+from fastapi import Request, status, HTTPException
 from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import ORJSONResponse
@@ -98,6 +98,22 @@ async def custom_http_exception_handler(_: Request, exc: CustomHTTPException):
             {
                 "status": "error",
                 "error": {"msg": exc.msg, "loc": exc.loc},
+                "data": None,
+            }
+        ),
+    )
+
+
+async def http_exception_handler(_: Request, exc: HTTPException):
+    """
+    Exception handler for FastAPI/Starlette HTTPException
+    """
+    return ORJSONResponse(
+        status_code=exc.status_code,
+        content=jsonable_encoder(
+            {
+                "status": "error",
+                "error": {"msg": exc.detail, "loc": []},
                 "data": None,
             }
         ),

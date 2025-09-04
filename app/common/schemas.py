@@ -9,6 +9,9 @@ class ResponseSchema(BaseModel):
     status: str = Field(description="The response status", default="success")
     msg: str = Field(default="Request Successful", description="The response message")
     data: Any = Field(description="The response data")
+    logo_url: str = Field(
+        default="/static/logo.svg", description="Current active logo URL"
+    )
 
 
 class PaginationSchema(BaseModel):

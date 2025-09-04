@@ -1,5 +1,3 @@
-# type: ignore
-import os
 from functools import lru_cache
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -8,19 +6,25 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     """The settings for the application."""
 
-    model_config = SettingsConfigDict(env_file=".env")
+    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8")
 
     # App
-    DEBUG: bool = os.environ.get("DEBUG")
+    DEBUG: bool = False
 
     # Logfire
-    LOGFIRE_TOKEN: str | None = os.environ.get("LOGFIRE_TOKEN")
+    LOGFIRE_TOKEN: str | None = None
 
-    # DB Settings
-    POSTGRES_DATABASE_URL: str = os.environ.get("POSTGRES_DATABASE_URL")
+    # MongoDB Settings
+    MONGODB_URL: str = "mongodb://localhost:27017"
+    MONGODB_DATABASE: str = "behemoth_fastapi"
 
-    # REDIS
-    REDIS_BROKER_URL: str = os.environ.get("REDIS_BROKER_URL")
+    # REDIS (optional; when not provided, rate limiter will be disabled)
+    REDIS_BROKER_URL: str | None = None
+
+    # JWT
+    JWT_SECRET_KEY: str
+    JWT_EXPIRE_MINUTES: int = 60
+    JWT_ALGORITHM: str = "HS256"
 
 
 @lru_cache

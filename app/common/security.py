@@ -1,6 +1,5 @@
 from argon2 import PasswordHasher
 from argon2.exceptions import VerifyMismatchError
-from sqlalchemy import Column
 
 # Globals
 ph = PasswordHasher()
@@ -13,7 +12,7 @@ async def hash_password(*, raw: str):
     return ph.hash(raw)
 
 
-async def verify_password(*, raw: str, hashed: str | Column[str]):
+async def verify_password(*, raw: str, hashed: str):
     """
     Verify password
     """

@@ -44,7 +44,7 @@ class TokenGenerator:
             "sub": sub,
             "iat": iat.timestamp(),
             "exp": expire.timestamp(),
-            "iss": "behemoth.grandgale.tech",
+            "iss": "customlogo.api",
         }
         return jwt.encode(
             data,
@@ -88,8 +88,8 @@ class TokenGenerator:
             if sub_parts[0] != sub_head or len(sub_parts) < 2:
                 raise Unauthorized("Token 'sub' field structure is invalid")
 
-            # Return the ID part of 'sub'
-            return "".join(sub_parts[1:])
+            # Return the ID part of 'sub' preserving UUID hyphens
+            return "-".join(sub_parts[1:])
 
         except jwt.ExpiredSignatureError:
             raise Unauthorized("Token has expired")
